@@ -12,7 +12,7 @@
     - Transform, standardise and onboard clinical-trial data into Databricks; build a catalogue and data product to improve discoverability and reuse.
 
 - layout: left
-  qualification: Senior Data Scientist / Computational Biologist
+  qualification: Senior Research Scientist
   name: Novo Nordisk, Måløv, DK
   dates: Sep 2021 - Mar 2024
   quote:
@@ -24,7 +24,7 @@
 - layout: left
   qualification: Postdoctoral Researcher
   name: BRIC and Finsen Laboratory, University of Copenhagen
-  dates: Jan 2020 - Aug 2021
+  dates: Dec 2019 - Aug 2021
   quote:
   description: | # this will include new lines to allow paragraphs
     Research position at the [Weischenfeldt Group](https://www.bric.ku.dk/Research/weischenfeldt-group/):
