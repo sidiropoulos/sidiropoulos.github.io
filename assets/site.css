@@ -18,16 +18,6 @@
   --gap: clamp(1.4rem, 3vw, 2.4rem);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #1d2324;
-    --ink: #e7e3d9;
-    --soft: #9aa5a1;
-    --line: #353d3e;
-    --link: #9cc4d0;
-  }
-}
-
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

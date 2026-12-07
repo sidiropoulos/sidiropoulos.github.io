@@ -8,7 +8,7 @@
   <meta property="og:title" content="Nikos Sidiropoulos">
   <meta property="og:description" content="Scientific data products and AI assistants for R&amp;D.">
   <meta property="og:type" content="website">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="only light">
   <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
@@ -18,7 +18,7 @@
 
   <section class="hero">
     <div class="hero-text">
-      <p class="eyebrow">Digital Product Lead, Novo Nordisk · Copenhagen</p>
+      <p class="eyebrow">Scientific data products and AI assistants · Copenhagen</p>
       <h1>Nikos Sidiropoulos</h1>
       <p class="lede">I design and build the data products scientists use: the data underneath, the applications on top, and lately the AI assistant on top of those. Before that I was a cancer genomics researcher. Most things on this page do something when you click them.</p>
       <nav class="icons" aria-label="Elsewhere">
@@ -109,6 +109,7 @@
       <article class="card">
         <div class="stage" data-hint="click the camera">
           <svg id="film" viewBox="0 0 300 84" role="img" aria-label="A medium-format camera seen from the side, a strip of colour negatives, and a print.">
+            <defs><clipPath id="frame-clip"><rect width="27" height="23"/></clipPath></defs>
             <g id="camera" class="hint" role="button" tabindex="0" aria-label="Camera: take a picture">
               <rect class="halo" x="0" y="8" width="84" height="68" rx="8"/>
               <path class="cam-light" d="M33 31L34.5 14H57.5L59 31Z"/>
@@ -130,27 +131,23 @@
             <g class="neg" transform="translate(108.0 31)">
               <text class="tiny edge-no" x="11" y="-2.2">1</text>
               <rect class="frame-gate" width="27" height="23" rx="0.8"/>
-              <g class="img"><rect class="n-sky" width="27" height="14"/><rect class="n-sea" y="14" width="27" height="9"/><circle class="n-sun" cx="19" cy="7" r="2.6"/></g>
+              <g class="img" clip-path="url(#frame-clip)"></g>
             </g>
             <g class="neg" transform="translate(138.7 31)">
               <text class="tiny edge-no" x="11" y="-2.2">2</text>
               <rect class="frame-gate" width="27" height="23" rx="0.8"/>
-              <g class="img"><rect class="n-sky" width="27" height="14"/><rect class="n-sea" y="14" width="27" height="9"/><circle class="n-sun" cx="19" cy="7" r="2.6"/></g>
+              <g class="img" clip-path="url(#frame-clip)"></g>
             </g>
             <g class="neg" transform="translate(169.4 31)">
               <text class="tiny edge-no" x="11" y="-2.2">3</text>
               <rect class="frame-gate" width="27" height="23" rx="0.8"/>
-              <g class="img"><rect class="n-sky" width="27" height="14"/><rect class="n-sea" y="14" width="27" height="9"/><circle class="n-sun" cx="19" cy="7" r="2.6"/></g>
+              <g class="img" clip-path="url(#frame-clip)"></g>
             </g>
             <path class="arr" d="M205 44h13m-4 -3.5l4 3.5l-4 3.5"/>
             <rect class="print back" x="232" y="15" width="62" height="56" rx="1" transform="rotate(5 263 43)"/>
             <g transform="rotate(-3 261 42)">
               <rect class="print" x="228" y="12" width="66" height="60" rx="1"/>
-              <g id="print-img">
-                <rect id="p-sky" x="233" y="17" width="56" height="30"/>
-                <rect id="p-sea" x="233" y="47" width="56" height="18"/>
-                <circle id="p-sun" cx="273" cy="30" r="5"/>
-              </g>
+              <g id="print-img" transform="translate(233 17) scale(2.0741 2.087)" clip-path="url(#frame-clip)"></g>
             </g>
           </svg>
         </div>

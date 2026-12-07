@@ -506,26 +506,51 @@
     var cam = document.getElementById('camera');
     if (!cam) return;
     var frames = document.querySelectorAll('#film .neg'), img = document.getElementById('print-img');
-    var sky = document.getElementById('p-sky'), sea = document.getElementById('p-sea'), sun = document.getElementById('p-sun');
-    // Each look is a print (sky, ground, sun) and its colour negative: inverted tones under an orange mask.
-    var looks = [
-      [['var(--aegean)', 'var(--sage)', 'var(--straw)'], ['#b9774f', '#9a5f6b', '#4a5a86']],
-      [['var(--peach)', 'var(--aegean)', '#ffffff'], ['#4f8591', '#b9774f', '#3a3f45']],
-      [['var(--straw)', 'var(--sage)', 'var(--peach)'], ['#5a628f', '#9a5f6b', '#4f8591']],
-      [['var(--lilac)', 'var(--aegean)', 'var(--straw)'], ['#8f8a4a', '#b9774f', '#4a5a86']]
+    // Each tone is a print colour and its colour negative: the inverted tone under an orange mask.
+    var tone = {
+      aegean: [v('aegean'), '#b9774f'], sage: [v('sage'), '#9a5f6b'], straw: [v('straw'), '#4a5a86'],
+      peach: [v('peach'), '#4f8591'], lilac: [v('lilac'), '#8f8a4a'], white: ['#ffffff', '#3a3f45'],
+      ink: [v('ink'), '#e2c4a4'], soft: [v('soft'), '#b89a84']
+    };
+    function R(t, x, y, w, h) { return [t, 'rect', { x: x, y: y, width: w, height: h }]; }
+    function C(t, cx, cy, r) { return [t, 'circle', { cx: cx, cy: cy, r: r }]; }
+    function P(t, pts) { return [t, 'polygon', { points: pts }]; }
+    function house(t, x0, x1, eave) {          // a gabled front with two windows
+      var mid = (x0 + x1) / 2;
+      return [P(t, [x0, 18, x0, eave, mid, eave - 3, x1, eave, x1, 18].join(' ')),
+        R('soft', mid - 1.7, eave + 1.6, 1.1, 1.5), R('soft', mid + 0.6, eave + 1.6, 1.1, 1.5)];
+    }
+    // Every picture is drawn in the 27 by 23 frame of the negative; the print is the same drawing, enlarged.
+    var pictures = [
+      // the sea
+      [R('aegean', 0, 0, 27, 14), R('sage', 0, 14, 27, 9), C('straw', 19, 7, 2.6)],
+      // mountains at dusk
+      [R('peach', 0, 0, 27, 23), C('white', 6, 5.5, 2.2), P('lilac', '8,23 19.5,6.5 31,23'), P('white', '19.5,6.5 17.2,9.8 18.6,9.1 19.6,10.3 20.7,9.1 21.8,9.8'),
+        P('aegean', '-4,23 8,10 20,23'), P('white', '8,10 5.2,13 6.9,12.2 8,13.5 9.2,12.2 10.8,13'), R('sage', 0, 20, 27, 3)],
+      // a portrait
+      [R('straw', 0, 0, 27, 23), [ 'aegean', 'ellipse', { cx: 13.5, cy: 24, rx: 9.5, ry: 7.6 } ], R('peach', 12, 13, 3, 4.4), C('peach', 13.5, 10, 4.6),
+        [ 'ink', 'path', { d: 'M8.6 10.4A4.9 4.9 0 0 1 18.4 10.4Q16.6 7.2 13 7.6Q10 8 8.6 10.4Z' } ]],
+      // gabled houses on a harbour
+      [R('lilac', 0, 0, 27, 23), R('aegean', 0, 18, 27, 5)].concat(
+        house('peach', 2, 8, 9.5), house('straw', 8, 14, 7.5), house('sage', 14, 19.5, 10.5), house('white', 19.5, 25, 8.5),
+        [R('white', 3, 20, 8, 0.5), R('white', 14, 21.3, 6, 0.5)])
     ];
+    function draw(group, picture, side) {
+      while (group.firstChild) group.removeChild(group.firstChild);
+      picture.forEach(function (sh) { el(group, sh[1], sh[2]).style.fill = tone[sh[0]][side]; });
+    }
     var n = 0, k = -1;
     function expose() {
       if (n >= frames.length) {                       // a new roll
         Array.prototype.forEach.call(frames, function (f) { f.classList.remove('exp'); });
         n = 0;
       }
-      k = (k + 1) % looks.length;
-      var f = frames[n++], neg = looks[k][1], pos = looks[k][0];
-      f.querySelector('.n-sky').style.fill = neg[0]; f.querySelector('.n-sea').style.fill = neg[1]; f.querySelector('.n-sun').style.fill = neg[2];
+      k = (k + 1) % pictures.length;
+      var f = frames[n++];
+      draw(f.querySelector('.img'), pictures[k], 1);
       void f.getBoundingClientRect(); f.classList.add('exp');
       img.classList.remove('develop'); void img.getBoundingClientRect();
-      sky.style.fill = pos[0]; sea.style.fill = pos[1]; sun.style.fill = pos[2];
+      draw(img, pictures[k], 0);
       img.classList.add('develop');
     }
     expose();
