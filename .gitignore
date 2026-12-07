@@ -1,6 +1,2 @@
-*.gem
-.bundle
-.sass-cache
-_site
+.DS_Store
 *.code-workspace
-vendor
