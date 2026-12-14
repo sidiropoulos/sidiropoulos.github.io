@@ -577,17 +577,55 @@
     });
   })();
 
-  // Research dots: show the paper's title on hover or focus.
+  // Research dots: show the paper's title on hover or focus. On touch, the
+  // first tap shows the title under the dots and the second tap opens it.
   var cap = document.getElementById('paper-title');
   if (cap) {
-    var idle = cap.textContent;
+    var idle = cap.textContent, picked = null, lastType = 'mouse';
+    var unpick = function () {
+      if (!picked) return;
+      picked.classList.remove('picked');
+      picked.parentNode.querySelector('.ptitle').textContent = '';
+      cap.textContent = idle;
+      picked = null;
+    };
+    Array.prototype.forEach.call(document.querySelectorAll('.pdots'), function (p) {
+      var t = document.createElement('span');
+      t.className = 'ptitle';
+      t.setAttribute('aria-live', 'polite');
+      p.appendChild(t);
+    });
     Array.prototype.forEach.call(document.querySelectorAll('.pd'), function (a) {
       var title = a.getAttribute('title');
       a.removeAttribute('title');
-      var on = function () { cap.textContent = title; }, off = function () { cap.textContent = idle; };
-      a.addEventListener('pointerenter', on); a.addEventListener('focus', on);
-      a.addEventListener('pointerleave', off); a.addEventListener('blur', off);
+      var on = function () { cap.textContent = title; }, off = function () { if (picked !== a) cap.textContent = idle; };
+      a.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') on(); });
+      a.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') off(); });
+      a.addEventListener('focus', function () { if (lastType === 'mouse') on(); });
+      a.addEventListener('blur', off);
+      a.addEventListener('click', function (e) {
+        if (lastType === 'mouse' || picked === a) return;
+        e.preventDefault();
+        unpick();
+        picked = a;
+        a.classList.add('picked');
+        a.parentNode.querySelector('.ptitle').textContent = title + ' · tap again to open';
+      });
     });
+    document.addEventListener('pointerdown', function (e) {
+      lastType = e.pointerType || 'mouse';
+      if (picked && !e.target.closest('.pd')) unpick();
+    }, true);
+  }
+
+  // On touch screens the hints say "tap", not "click".
+  if (window.matchMedia && matchMedia('(hover: none)').matches) {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-hint]'), function (st) {
+      st.setAttribute('data-hint', st.getAttribute('data-hint').replace(/^click/, 'tap'));
+    });
+    var hw = document.getElementById('hero-what');
+    if (hw) hw.textContent = hw.textContent.replace(/^click/, 'tap');
+    Array.prototype.forEach.call(document.querySelectorAll('.verb'), function (v) { v.textContent = 'tap'; });
   }
 
   var yr = document.getElementById('year');
